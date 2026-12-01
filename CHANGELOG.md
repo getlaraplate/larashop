@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.1.3] - 2026-12-01
+
+### 🚀 Features
+
+- *(database)* Guard product id equal to content id on Oracle
+
 ## [0.1.2] - 2026-11-25
 
 ### 🐛 Bug Fixes
