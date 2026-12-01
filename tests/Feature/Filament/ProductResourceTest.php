@@ -9,6 +9,7 @@ use Filament\Actions\EditAction;
 use Filament\Actions\Testing\TestAction;
 use Filament\Facades\Filament;
 use Filament\Forms\Components\Repeater;
+use Filament\Forms\Components\Select;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Gate;
 use Livewire\Features\SupportTesting\Testable;
@@ -205,8 +206,19 @@ it('offers only the items of the company of the product', function (): void {
             'company_id' => $company->getKey(),
             'variants' => [['is_default' => true, 'items' => [['item_id' => null, 'quantity' => '1', 'role' => VariantItem::ROLE_MAIN]]]],
         ])
-        ->assertSee('Walnut shade')
-        ->assertDontSee('Oak base');
+        // Filament 5.11 stopped rendering a preloaded select's options into the server HTML: the
+        // browser asks for them through the exposed `getOptionsForJs`. The options themselves are
+        // what this test is about, so it reads them off the component instead of the markup.
+        ->assertFormFieldExists(
+            'composition.0.items.0.item_id',
+            static function (Select $field): bool {
+                // The labels carry the sku too ("Walnut shade (SKU-...)"), as the old assertion on
+                // the markup matched a substring.
+                $labels = implode("\n", $field->getOptions());
+
+                return str_contains($labels, 'Walnut shade') && ! str_contains($labels, 'Oak base');
+            },
+        );
 });
 
 /**
