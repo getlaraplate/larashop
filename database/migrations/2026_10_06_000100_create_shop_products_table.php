@@ -46,13 +46,13 @@ return new class extends Migration
         });
 
         // The database keeps `id` = `content_id` where it can, as Core's taxonomies migration guards its own rule:
-        // a CHECK on PostgreSQL; triggers on MySQL and MariaDB, which refuse a CHECK on a column a foreign key uses
-        // (error 3823). SQLite cannot add a CHECK to an existing table: there the model is the only guard.
+        // a CHECK on PostgreSQL and Oracle; triggers on MySQL and MariaDB, which refuse a CHECK on a column a foreign
+        // key uses (error 3823). SQLite cannot add a CHECK to an existing table: there the model is the only guard.
         $driver_name = $connection->getDriverName();
         $grammar = $connection->getQueryGrammar();
         $wrapped_table = $grammar->wrapTable($table_name);
 
-        if ($driver_name === 'pgsql') {
+        if (in_array($driver_name, ['pgsql', 'oracle'], true)) {
             $wrapped_constraint = $grammar->wrap("{$table_name}_id_content_CHECK");
             $connection->statement("ALTER TABLE {$wrapped_table} ADD CONSTRAINT {$wrapped_constraint} CHECK (id = content_id)");
         } elseif (in_array($driver_name, ['mysql', 'mariadb'], true)) {
