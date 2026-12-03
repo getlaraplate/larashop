@@ -2,6 +2,26 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.2.0] - 2026-12-03
+
+### 🚀 Features
+
+- *(db2)* Db2 arms in Shop
+
+### 🐛 Bug Fixes
+
+- *(migrations)* Wrap both columns of the product id check
+
+### 📚 Documentation
+
+- *(db2)* Describe the Db2 for i support and its limits
+
+### 🧪 Testing
+
+- *(db2)* Tag the Db2 group
+- *(shop)* Read the item select options off the component, not the markup
+- *(migrations)* Read the wrapped product id check and its Db2 branch
+
 ## [0.1.3] - 2026-12-01
 
 ### 🚀 Features
