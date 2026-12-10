@@ -49,6 +49,7 @@ it('indexes the content again on a second save of the same instance', function (
 });
 
 it('indexes the content of a new product after its extension row exists', function (): void {
+    config(['scout.after_commit' => false]);
     $documents = [];
     Event::listen(ModelRequiresIndexing::class, static function (ModelRequiresIndexing $event) use (&$documents): void {
         if ($event->model instanceof Content) {
