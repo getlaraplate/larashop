@@ -2,6 +2,22 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.2.1] - 2026-12-10
+
+### 🐛 Bug Fixes
+
+- *(shop)* Flush memoized item labels before each job and escape company search wildcards
+
+### ⚡ Performance
+
+- *(shop)* Searched company select and memoized composition item labels
+
+### 🧪 Testing
+
+- *(shop)* A product save indexes its content once
+- *(shop)* Cover create and aborted saves for the content index
+- *(shop)* Create indexing does not depend on scout after_commit
+
 ## [0.2.0] - 2026-12-03
 
 ### 🚀 Features
