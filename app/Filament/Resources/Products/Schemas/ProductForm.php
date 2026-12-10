@@ -58,6 +58,8 @@ final class ProductForm
      */
     private const int OPTION_LIMIT = 50;
 
+    private const string ITEM_LABELS_ATTRIBUTE = 'shop.item_labels';
+
     /**
      * The edit form: the four concerns of a product as tabs, each one reachable directly.
      */
@@ -88,9 +90,10 @@ final class ProductForm
     {
         return [
             Select::make('company_id')
-                ->options(static fn (): array => Company::query()->orderBy('name')->get()->pluck('name', 'id')->all())
-                ->default(static fn (): ?int => current_company_id())
                 ->searchable()
+                ->getSearchResultsUsing(static fn (string $search): array => self::companyOptions($search))
+                ->getOptionLabelUsing(static fn (mixed $value): ?string => is_numeric($value) ? Company::query()->whereKey((int) $value)->value('name') : null)
+                ->default(static fn (): ?int => current_company_id())
                 // The tenant of a product never changes: the update ignores it, so the form does not offer it.
                 ->disabledOn('edit')
                 ->required(),
@@ -195,7 +198,7 @@ final class ProductForm
                             Select::make('item_id')
                                 ->options(static fn (Get $get): array => self::itemOptions($get('../../../../company_id')))
                                 ->getSearchResultsUsing(static fn (string $search, Get $get): array => self::itemOptions($get('../../../../company_id'), $search))
-                                ->getOptionLabelUsing(static fn (mixed $value): ?string => self::itemLabel($value))
+                                ->getOptionLabelUsing(static fn (mixed $value): ?string => self::itemLabels(is_numeric($value) ? [(int) $value] : [])[(int) $value] ?? null)
                                 ->searchable()
                                 ->preload()
                                 // Among the rows of one variant: an item composes a variant at most once.
@@ -253,6 +256,9 @@ final class ProductForm
                 ])->all(),
             ];
         }
+
+        // One lookup for every composition label of the form, so the rows do not resolve theirs one by one.
+        self::itemLabels(collect($variants)->pluck('items.*.item_id')->flatten()->filter()->all());
 
         return [
             'company_id' => $product->company_id,
@@ -368,6 +374,44 @@ final class ProductForm
         }
 
         return $payload;
+    }
+
+    /**
+     * The labels of items by id, resolved with one `whereIn` for the ids not yet seen and memoized on the
+     * current request (its attribute bag), so the composition rows of one render share the lookup and nothing
+     * outlives the request under a long-lived worker. A discontinued item stays on the rows that compose with
+     * it ({@see VariantItem::item()} reads it trashed), so it gets a label too: without one the select refuses
+     * the row and the product cannot be saved.
+     *
+     * @param  array<int, int|string>  $ids
+     * @return array<int, string>
+     */
+    public static function itemLabels(array $ids): array
+    {
+        $ids = array_values(array_unique(array_map(intval(...), $ids)));
+
+        /** @var array<int, string> $known */
+        $known = request()->attributes->get(self::ITEM_LABELS_ATTRIBUTE, []);
+        $missing = array_values(array_diff($ids, array_keys($known)));
+
+        if ($missing !== []) {
+            Item::query()->withTrashed()->whereKey($missing)->get()->each(static function (Item $item) use (&$known): void {
+                $label = "{$item->name} ({$item->sku})";
+                $known[(int) $item->id] = $item->trashed() ? $label . ' (' . __('shop.items.discontinued') . ')' : $label;
+            });
+            request()->attributes->set(self::ITEM_LABELS_ATTRIBUTE, $known);
+        }
+
+        return array_intersect_key($known, array_flip($ids));
+    }
+
+    /**
+     * Forgets the memoized item labels of the current request, so a worker that runs many jobs under one
+     * request instance does not carry a label from one job to the next.
+     */
+    public static function flushItemLabels(): void
+    {
+        request()->attributes->remove(self::ITEM_LABELS_ATTRIBUTE);
     }
 
     /**
@@ -560,18 +604,20 @@ final class ProductForm
             ->all();
     }
 
-    private static function itemLabel(mixed $item_id): ?string
+    /**
+     * @return array<int, string>
+     */
+    private static function companyOptions(string $search): array
     {
-        // A discontinued item stays on the rows that compose with it ({@see VariantItem::item()} reads it trashed),
-        // so it needs a label: without one the select refuses the row and the product cannot be saved.
-        $item = is_numeric($item_id) ? Item::query()->withTrashed()->find((int) $item_id) : null;
-
-        if (! $item instanceof Item) {
-            return null;
-        }
-
-        $label = "{$item->name} ({$item->sku})";
-
-        return $item->trashed() ? $label . ' (' . __('shop.items.discontinued') . ')' : $label;
+        return Company::query()
+            ->when(filled($search), static fn (Builder $query): Builder => $query->whereRaw(
+                'LOWER(' . $query->getQuery()->getGrammar()->wrap('name') . ") LIKE LOWER(?) ESCAPE '!'",
+                ['%' . strtr($search, ['!' => '!!', '%' => '!%', '_' => '!_']) . '%'],
+            ))
+            ->orderBy('name')
+            ->limit(self::OPTION_LIMIT)
+            ->pluck('name', 'id')
+            ->map(static fn (mixed $name): string => (string) $name)
+            ->all();
     }
 }
