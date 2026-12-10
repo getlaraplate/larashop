@@ -450,7 +450,7 @@ final class Product extends Model implements ExtendsContent, IMountsRelatedAttri
 
             if ($content instanceof Content && ($content->isDirty() || $product->contentDirtyViaMerge)) {
                 $content->save();
-                $product->contentIndexedInThisSave = true;
+                $product->markContentIndexedInThisSave();
             }
 
             $product->contentDirtyViaMerge = false;
