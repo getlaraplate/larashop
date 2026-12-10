@@ -282,11 +282,10 @@ final class Product extends Model implements ExtendsContent, IMountsRelatedAttri
     /**
      * Write a content-owned attribute through to the merged content (E2a).
      *
-     * @param  string  $key
      * @return $this
      */
     #[Override]
-    public function setAttribute($key, $value)
+    public function setAttribute($key, $value): static
     {
         if ($this->isNativeKey($key)) {
             parent::setAttribute($key, $value);
