@@ -406,6 +406,15 @@ final class ProductForm
     }
 
     /**
+     * Forgets the memoized item labels of the current request, so a worker that runs many jobs under one
+     * request instance does not carry a label from one job to the next.
+     */
+    public static function flushItemLabels(): void
+    {
+        request()->attributes->remove(self::ITEM_LABELS_ATTRIBUTE);
+    }
+
+    /**
      * @param  array<string, mixed>  $state
      */
     private static function variantLabel(array $state): string
@@ -601,7 +610,10 @@ final class ProductForm
     private static function companyOptions(string $search): array
     {
         return Company::query()
-            ->when(filled($search), static fn (Builder $query): Builder => $query->whereLike('name', "%{$search}%"))
+            ->when(filled($search), static fn (Builder $query): Builder => $query->whereRaw(
+                'LOWER(' . $query->getQuery()->getGrammar()->wrap('name') . ") LIKE LOWER(?) ESCAPE '!'",
+                ['%' . strtr($search, ['!' => '!!', '%' => '!%', '_' => '!_']) . '%'],
+            ))
             ->orderBy('name')
             ->limit(self::OPTION_LIMIT)
             ->pluck('name', 'id')

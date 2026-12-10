@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace Modules\Shop\Providers;
 
 use Illuminate\Foundation\Support\Providers\EventServiceProvider as ServiceProvider;
+use Illuminate\Queue\Events\JobProcessing;
+use Modules\Shop\Listeners\FlushItemLabelsBeforeJob;
 use Override;
 
 final class EventServiceProvider extends ServiceProvider
@@ -12,10 +14,14 @@ final class EventServiceProvider extends ServiceProvider
     /**
      * The event handler mappings for the application.
      *
-     * @var array<string, array<int, string>>
+     * @var array<class-string, array<int, class-string>>
      */
     #[Override]
-    protected $listen = [];
+    protected $listen = [
+        JobProcessing::class => [
+            FlushItemLabelsBeforeJob::class,
+        ],
+    ];
 
     /**
      * Indicates if events should be discovered.

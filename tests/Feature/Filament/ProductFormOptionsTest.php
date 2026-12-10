@@ -2,7 +2,13 @@
 
 declare(strict_types=1);
 
+use Filament\Forms\Components\Select;
+use Filament\Schemas\Components\Component;
+use Filament\Schemas\Schema;
+use Illuminate\Contracts\Queue\Job;
+use Illuminate\Queue\Events\JobProcessing;
 use Illuminate\Support\Facades\DB;
+use Modules\Core\Tests\Stubs\Filament\SchemaHarnessComponent;
 use Modules\ERP\Models\Company;
 use Modules\ERP\Models\Item;
 use Modules\Shop\Filament\Resources\Products\Schemas\ProductForm;
@@ -45,4 +51,46 @@ it('labels a discontinued item', function (): void {
     $item->delete();
 
     expect(ProductForm::itemLabels([$item->id])[$item->id])->toContain(__('shop.items.discontinued'));
+});
+
+it('sees a renamed item after the flush that runs before each job', function (): void {
+    $item = Item::factory()->create(['name' => 'Before']);
+
+    expect(ProductForm::itemLabels([$item->id])[$item->id])->toContain('Before');
+
+    $item->update(['name' => 'After']);
+    event(new JobProcessing('database', Mockery::mock(Job::class, ['payload' => []])));
+
+    expect(ProductForm::itemLabels([$item->id])[$item->id])->toContain('After');
+});
+
+it('keeps the company select free of static options and resolves a saved value beyond the search page', function (): void {
+    foreach (range(1, 60) as $number) {
+        Company::factory()->create(['name' => sprintf('Company %02d', $number)]);
+    }
+
+    $select = collect(Schema::make(new SchemaHarnessComponent)->components(ProductForm::productComponents())->getComponents(withHidden: true))
+        ->first(static fn (Component $component): bool => $component instanceof Select && $component->getName() === 'company_id');
+    $last = Company::query()->where('name', 'Company 60')->sole();
+
+    expect($select->isPreloaded())->toBeFalse()
+        ->and($select->getOptions())->toBe([])
+        ->and($select->getSearchResults('Company'))->toHaveCount(50)
+        ->and($select->getSearchResults('Company 6'))->toBe([$last->id => 'Company 60'])
+        ->and($select->getOptionLabel(true))->toBeNull();
+
+    $select->state($last->id);
+
+    expect($select->getOptionLabel())->toBe('Company 60');
+});
+
+it('treats percent and underscore in a company search as literal characters', function (): void {
+    Company::factory()->create(['name' => 'Plain Co']);
+    $literal = Company::factory()->create(['name' => '100%_Co']);
+
+    $select = collect(Schema::make(new SchemaHarnessComponent)->components(ProductForm::productComponents())->getComponents(withHidden: true))
+        ->first(static fn (Component $component): bool => $component instanceof Select && $component->getName() === 'company_id');
+
+    expect($select->getSearchResults('%'))->toBe([$literal->id => '100%_Co'])
+        ->and($select->getSearchResults('_'))->toBe([$literal->id => '100%_Co']);
 });
