@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.2.2] - 2026-12-14
+
+### ⚙️ Miscellaneous Tasks
+
+- *(shop)* Declare the return type of the product attribute setter
+
 ## [0.2.1] - 2026-12-10
 
 ### 🐛 Bug Fixes
