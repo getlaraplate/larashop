@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Modules\Shop\Actions\Products;
+namespace Laraplate\Shop\Actions\Products;
 
 use Illuminate\Support\Arr;
 use Illuminate\Validation\ValidationException;
-use Modules\Shop\Models\Product;
-use Modules\Shop\Models\ProductVariant;
+use Laraplate\Shop\Models\Product;
+use Laraplate\Shop\Models\ProductVariant;
 
 /**
  * Brings the variants of a {@see Product}, and the composition rows of each, in line with a payload.

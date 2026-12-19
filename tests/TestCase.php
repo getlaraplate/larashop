@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\Shop\Tests;
+namespace Laraplate\Shop\Tests;
 
 /**
  * Shop tests use the full Laraplate application bootstrap (same as production).

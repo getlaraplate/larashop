@@ -2,17 +2,17 @@
 
 declare(strict_types=1);
 
-namespace Modules\Shop\Filament\Resources\Products\Pages;
+namespace Laraplate\Shop\Filament\Resources\Products\Pages;
 
 use Filament\Resources\Pages\EditRecord;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Validation\ValidationException;
-use Modules\Core\Filament\Utils\HasCloseOrCancelFormAction;
-use Modules\Shop\Actions\Products\UpdateProductAction;
-use Modules\Shop\Filament\Resources\Products\Concerns\HandlesProductWriteErrors;
-use Modules\Shop\Filament\Resources\Products\ProductResource;
-use Modules\Shop\Filament\Resources\Products\Schemas\ProductForm;
-use Modules\Shop\Models\Product;
+use Laraplate\Core\Filament\Utils\HasCloseOrCancelFormAction;
+use Laraplate\Shop\Actions\Products\UpdateProductAction;
+use Laraplate\Shop\Filament\Resources\Products\Concerns\HandlesProductWriteErrors;
+use Laraplate\Shop\Filament\Resources\Products\ProductResource;
+use Laraplate\Shop\Filament\Resources\Products\Schemas\ProductForm;
+use Laraplate\Shop\Models\Product;
 use Override;
 
 /**

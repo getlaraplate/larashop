@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Modules\Shop\Models;
+namespace Laraplate\Shop\Models;
 
-use Modules\Core\Models\Entity as CoreEntity;
-use Modules\Shop\Casts\EntityType;
+use Laraplate\Core\Models\Entity as CoreEntity;
+use Laraplate\Shop\Casts\EntityType;
 use Override;
 
 final class Entity extends CoreEntity

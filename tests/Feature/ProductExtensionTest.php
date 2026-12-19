@@ -5,12 +5,12 @@ declare(strict_types=1);
 use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
-use Modules\CMS\Models\Content;
-use Modules\Core\Overrides\LocaleScope;
-use Modules\Core\Search\Extensions\ExtensionRegistry;
-use Modules\Core\Search\Schema\FieldType;
-use Modules\Shop\Enums\ProductKind;
-use Modules\Shop\Models\Product;
+use Laraplate\CMS\Models\Content;
+use Laraplate\Core\Overrides\LocaleScope;
+use Laraplate\Core\Search\Extensions\ExtensionRegistry;
+use Laraplate\Core\Search\Schema\FieldType;
+use Laraplate\Shop\Enums\ProductKind;
+use Laraplate\Shop\Models\Product;
 
 beforeEach(function (): void {
     setupShopEntities();

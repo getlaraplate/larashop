@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Modules\Shop\Filament\Resources\Products\Pages;
+namespace Laraplate\Shop\Filament\Resources\Products\Pages;
 
 use Filament\Actions\CreateAction;
 use Filament\Resources\Pages\ListRecords;
-use Modules\Shop\Filament\Resources\Products\ProductResource;
+use Laraplate\Shop\Filament\Resources\Products\ProductResource;
 use Override;
 
 final class ListProducts extends ListRecords

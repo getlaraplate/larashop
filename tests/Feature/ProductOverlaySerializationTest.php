@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 use App\Models\User;
 use Illuminate\Support\Facades\DB;
-use Modules\Core\Models\Role;
-use Modules\ERP\Models\Item;
-use Modules\Shop\Models\Product;
-use Modules\Shop\Models\ProductVariant;
-use Modules\Shop\Models\VariantItem;
+use Laraplate\Core\Models\Role;
+use Laraplate\ERP\Models\Item;
+use Laraplate\Shop\Models\Product;
+use Laraplate\Shop\Models\ProductVariant;
+use Laraplate\Shop\Models\VariantItem;
 
 beforeEach(function (): void {
     app()->setLocale('en');

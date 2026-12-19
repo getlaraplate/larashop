@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Modules\Shop\Filament\Resources\Products\Schemas;
+namespace Laraplate\Shop\Filament\Resources\Products\Schemas;
 
-use function Modules\ERP\Helpers\current_company_id;
+use function Laraplate\ERP\Helpers\current_company_id;
 
 use Closure;
 use DateTimeInterface;
@@ -25,14 +25,14 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Arr;
 use Illuminate\Validation\ValidationException;
-use Modules\CMS\Filament\Resources\Contents\Schemas\ContentForm;
-use Modules\ERP\Models\Company;
-use Modules\ERP\Models\Item;
-use Modules\Shop\Actions\Products\CreateProductAction;
-use Modules\Shop\Actions\Products\UpdateProductAction;
-use Modules\Shop\Enums\ProductKind;
-use Modules\Shop\Models\Product;
-use Modules\Shop\Models\VariantItem;
+use Laraplate\CMS\Filament\Resources\Contents\Schemas\ContentForm;
+use Laraplate\ERP\Models\Company;
+use Laraplate\ERP\Models\Item;
+use Laraplate\Shop\Actions\Products\CreateProductAction;
+use Laraplate\Shop\Actions\Products\UpdateProductAction;
+use Laraplate\Shop\Enums\ProductKind;
+use Laraplate\Shop\Models\Product;
+use Laraplate\Shop\Models\VariantItem;
 
 /**
  * What the product forms share, whichever way a product is reached: the four concerns of a product (its own
@@ -49,7 +49,7 @@ use Modules\Shop\Models\VariantItem;
  * between the two and the payloads read the list as it is. The identity is a hidden `id`: it is what lets
  * {@see UpdateProductAction} update a variant in place instead of removing it and creating another.
  *
- * @phpstan-import-type VariantEntry from \Modules\Shop\Actions\Products\SyncProductVariantsAction
+ * @phpstan-import-type VariantEntry from \Laraplate\Shop\Actions\Products\SyncProductVariantsAction
  */
 final class ProductForm
 {

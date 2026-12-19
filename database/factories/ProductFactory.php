@@ -2,16 +2,16 @@
 
 declare(strict_types=1);
 
-namespace Modules\Shop\Database\Factories;
+namespace Laraplate\Shop\Database\Factories;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Str;
-use Modules\CMS\Models\Content;
-use Modules\Core\Helpers\LocaleContext;
-use Modules\Core\Overrides\Factory;
-use Modules\ERP\Models\Company;
-use Modules\Shop\Enums\ProductKind;
-use Modules\Shop\Models\Product;
+use Laraplate\CMS\Models\Content;
+use Laraplate\Core\Helpers\LocaleContext;
+use Laraplate\Core\Overrides\Factory;
+use Laraplate\ERP\Models\Company;
+use Laraplate\Shop\Enums\ProductKind;
+use Laraplate\Shop\Models\Product;
 use Override;
 
 final class ProductFactory extends Factory

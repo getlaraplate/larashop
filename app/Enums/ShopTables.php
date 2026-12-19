@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Modules\Shop\Enums;
+namespace Laraplate\Shop\Enums;
 
-use Modules\Core\Enums\Concerns\HasModuleTablesUtils;
+use Laraplate\Core\Enums\Concerns\HasModuleTablesUtils;
 
 enum ShopTables: string
 {

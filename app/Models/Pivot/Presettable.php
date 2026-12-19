@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Modules\Shop\Models\Pivot;
+namespace Laraplate\Shop\Models\Pivot;
 
-use Modules\Core\Models\Pivot\Presettable as CorePresettable;
-use Modules\Shop\Models\Entity;
-use Modules\Shop\Models\Preset;
+use Laraplate\Core\Models\Pivot\Presettable as CorePresettable;
+use Laraplate\Shop\Models\Entity;
+use Laraplate\Shop\Models\Preset;
 use Override;
 
 /**

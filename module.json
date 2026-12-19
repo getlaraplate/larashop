@@ -12,7 +12,7 @@
     ],
     "priority": 30,
     "providers": [
-        "Modules\\Shop\\Providers\\ShopServiceProvider"
+        "Laraplate\\Shop\\Providers\\ShopServiceProvider"
     ],
     "aliases": {},
     "files": [],

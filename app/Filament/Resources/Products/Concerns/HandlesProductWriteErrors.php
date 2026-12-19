@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\Shop\Filament\Resources\Products\Concerns;
+namespace Laraplate\Shop\Filament\Resources\Products\Concerns;
 
 use Closure;
 use Filament\Notifications\Notification;

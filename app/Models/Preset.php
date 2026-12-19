@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Modules\Shop\Models;
+namespace Laraplate\Shop\Models;
 
 use Illuminate\Database\Query\Builder;
 use Illuminate\Support\Facades\DB;
-use Modules\CMS\Models\Content;
-use Modules\Core\Enums\CoreTables;
-use Modules\Core\Models\Preset as CorePreset;
-use Modules\Shop\Casts\EntityType;
+use Laraplate\CMS\Models\Content;
+use Laraplate\Core\Enums\CoreTables;
+use Laraplate\Core\Models\Preset as CorePreset;
+use Laraplate\Shop\Casts\EntityType;
 use Override;
 
 /**

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\Shop\Enums;
+namespace Laraplate\Shop\Enums;
 
 /**
  * What a product is, which decides whether its variants resolve to ERP items.

@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Modules\Shop\Casts;
+namespace Laraplate\Shop\Casts;
 
-use Modules\Core\Contracts\IDynamicEntityTypable;
+use Laraplate\Core\Contracts\IDynamicEntityTypable;
 
 /**
  * The dynamic-content entity types the Shop module owns. The product entity is the module's to
- * seed: it is deliberately not a CMS {@see \Modules\CMS\Casts\EntityType} case.
+ * seed: it is deliberately not a CMS {@see \Laraplate\CMS\Casts\EntityType} case.
  */
 enum EntityType: string implements IDynamicEntityTypable
 {

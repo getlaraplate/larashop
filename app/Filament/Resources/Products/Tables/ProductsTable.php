@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\Shop\Filament\Resources\Products\Tables;
+namespace Laraplate\Shop\Filament\Resources\Products\Tables;
 
 use Filament\Actions\Action;
 use Filament\Actions\EditAction;
@@ -12,10 +12,10 @@ use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 use Illuminate\Support\Collection;
-use Modules\Core\Filament\Utils\HasTable;
-use Modules\Shop\Enums\ProductKind;
-use Modules\Shop\Filament\Resources\Products\ProductResource;
-use Modules\Shop\Models\Product;
+use Laraplate\Core\Filament\Utils\HasTable;
+use Laraplate\Shop\Enums\ProductKind;
+use Laraplate\Shop\Filament\Resources\Products\ProductResource;
+use Laraplate\Shop\Models\Product;
 
 /**
  * The products of the catalog. The table queries {@see Product}, the extender, so the rows are the products

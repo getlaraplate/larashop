@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Validation\ValidationException;
-use Modules\Shop\Enums\ShopTables;
-use Modules\Shop\Models\Product;
-use Modules\Shop\Models\ProductVariant;
+use Laraplate\Shop\Enums\ShopTables;
+use Laraplate\Shop\Models\Product;
+use Laraplate\Shop\Models\ProductVariant;
 
 beforeEach(function (): void {
     setupShopEntities();

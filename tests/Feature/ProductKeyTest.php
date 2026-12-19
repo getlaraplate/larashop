@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-use Modules\Shop\Models\Product;
+use Laraplate\Shop\Models\Product;
 
 /*
  * A product's key is the id of its content, assigned rather than generated, so Eloquent does not cast it on its own.

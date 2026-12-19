@@ -2,28 +2,28 @@
 
 declare(strict_types=1);
 
-namespace Modules\Shop\Database\Seeders;
+namespace Laraplate\Shop\Database\Seeders;
 
 use Illuminate\Database\Eloquent\Model;
-use Modules\Core\Casts\ActionEnum;
-use Modules\Core\Casts\FieldType;
-use Modules\Core\Casts\Filter;
-use Modules\Core\Casts\FilterOperator;
-use Modules\Core\Casts\FiltersGroup;
-use Modules\Core\Casts\WhereClause;
-use Modules\Core\Database\Seeders\CoreDatabaseSeeder;
-use Modules\Core\Models\ACL;
-use Modules\Core\Models\Field;
-use Modules\Core\Models\Permission;
-use Modules\Core\Models\Role;
-use Modules\Core\Overrides\Seeder;
-use Modules\Core\Services\DynamicContentsService;
-use Modules\Core\Services\PresetVersioningService;
-use Modules\Core\Support\PermissionName;
-use Modules\Shop\Casts\EntityType;
-use Modules\Shop\Models\Entity;
-use Modules\Shop\Models\Preset;
-use Modules\Shop\Models\Product;
+use Laraplate\Core\Casts\ActionEnum;
+use Laraplate\Core\Casts\FieldType;
+use Laraplate\Core\Casts\Filter;
+use Laraplate\Core\Casts\FilterOperator;
+use Laraplate\Core\Casts\FiltersGroup;
+use Laraplate\Core\Casts\WhereClause;
+use Laraplate\Core\Database\Seeders\CoreDatabaseSeeder;
+use Laraplate\Core\Models\ACL;
+use Laraplate\Core\Models\Field;
+use Laraplate\Core\Models\Permission;
+use Laraplate\Core\Models\Role;
+use Laraplate\Core\Overrides\Seeder;
+use Laraplate\Core\Services\DynamicContentsService;
+use Laraplate\Core\Services\PresetVersioningService;
+use Laraplate\Core\Support\PermissionName;
+use Laraplate\Shop\Casts\EntityType;
+use Laraplate\Shop\Models\Entity;
+use Laraplate\Shop\Models\Preset;
+use Laraplate\Shop\Models\Product;
 use Spatie\Permission\PermissionRegistrar;
 
 /**

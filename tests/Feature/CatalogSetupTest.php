@@ -2,18 +2,18 @@
 
 declare(strict_types=1);
 
-use Modules\CMS\Database\Seeders\CMSDatabaseSeeder;
-use Modules\CMS\Models\Content;
-use Modules\CMS\Models\Entity as CmsEntity;
-use Modules\CMS\Models\Preset as CmsPreset;
-use Modules\Core\Models\Field;
-use Modules\Core\Services\DynamicContentsService;
-use Modules\Shop\Casts\EntityType;
-use Modules\Shop\Enums\ProductKind;
-use Modules\Shop\Enums\ShopTables;
-use Modules\Shop\Models\Entity;
-use Modules\Shop\Models\Pivot\Presettable;
-use Modules\Shop\Models\Preset;
+use Laraplate\CMS\Database\Seeders\CMSDatabaseSeeder;
+use Laraplate\CMS\Models\Content;
+use Laraplate\CMS\Models\Entity as CmsEntity;
+use Laraplate\CMS\Models\Preset as CmsPreset;
+use Laraplate\Core\Models\Field;
+use Laraplate\Core\Services\DynamicContentsService;
+use Laraplate\Shop\Casts\EntityType;
+use Laraplate\Shop\Enums\ProductKind;
+use Laraplate\Shop\Enums\ShopTables;
+use Laraplate\Shop\Models\Entity;
+use Laraplate\Shop\Models\Pivot\Presettable;
+use Laraplate\Shop\Models\Preset;
 
 it('names the catalog tables with the shop prefix', function (): void {
     expect(ShopTables::Products->value)->toBe('shop_products')

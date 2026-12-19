@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Modules\Shop\Providers;
+namespace Laraplate\Shop\Providers;
 
 use Illuminate\Support\Facades\Gate;
-use Modules\CMS\Models\Content;
-use Modules\Core\Overrides\ModuleServiceProvider;
-use Modules\Core\Search\Extensions\ExtensionRegistry;
-use Modules\Shop\Models\Product;
-use Modules\Shop\Policies\ProductPolicy;
+use Laraplate\CMS\Models\Content;
+use Laraplate\Core\Overrides\ModuleServiceProvider;
+use Laraplate\Core\Search\Extensions\ExtensionRegistry;
+use Laraplate\Shop\Models\Product;
+use Laraplate\Shop\Policies\ProductPolicy;
 use Override;
 
 final class ShopServiceProvider extends ModuleServiceProvider

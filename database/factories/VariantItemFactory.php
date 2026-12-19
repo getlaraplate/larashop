@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Modules\Shop\Database\Factories;
+namespace Laraplate\Shop\Database\Factories;
 
-use Modules\Core\Overrides\Factory;
-use Modules\ERP\Models\Item;
-use Modules\Shop\Models\ProductVariant;
-use Modules\Shop\Models\VariantItem;
+use Laraplate\Core\Overrides\Factory;
+use Laraplate\ERP\Models\Item;
+use Laraplate\Shop\Models\ProductVariant;
+use Laraplate\Shop\Models\VariantItem;
 use Override;
 
 final class VariantItemFactory extends Factory

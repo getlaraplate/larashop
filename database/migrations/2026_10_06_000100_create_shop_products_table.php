@@ -5,12 +5,12 @@ declare(strict_types=1);
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
-use Modules\CMS\Enums\CMSTables;
-use Modules\Core\Helpers\MigrateUtils;
-use Modules\Core\Support\Db2Drivers;
-use Modules\ERP\Helpers\ERPMigrateUtils;
-use Modules\Shop\Enums\ProductKind;
-use Modules\Shop\Enums\ShopTables;
+use Laraplate\CMS\Enums\CMSTables;
+use Laraplate\Core\Helpers\MigrateUtils;
+use Laraplate\Core\Support\Db2Drivers;
+use Laraplate\ERP\Helpers\ERPMigrateUtils;
+use Laraplate\Shop\Enums\ProductKind;
+use Laraplate\Shop\Enums\ShopTables;
 
 return new class extends Migration
 {

@@ -8,10 +8,10 @@ use Filament\Schemas\Schema;
 use Illuminate\Contracts\Queue\Job;
 use Illuminate\Queue\Events\JobProcessing;
 use Illuminate\Support\Facades\DB;
-use Modules\Core\Tests\Stubs\Filament\SchemaHarnessComponent;
-use Modules\ERP\Models\Company;
-use Modules\ERP\Models\Item;
-use Modules\Shop\Filament\Resources\Products\Schemas\ProductForm;
+use Laraplate\Core\Tests\Stubs\Filament\SchemaHarnessComponent;
+use Laraplate\ERP\Models\Company;
+use Laraplate\ERP\Models\Item;
+use Laraplate\Shop\Filament\Resources\Products\Schemas\ProductForm;
 
 it('resolves the labels of several items with one item query', function (): void {
     $company = Company::factory()->create();
