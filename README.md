@@ -36,48 +36,7 @@ The catalog foundation ships: a `Product` that extends a CMS `Content` through t
 
 ## Installation
 
-If you want to add this module to your project, you can use the `joshbrw/laravel-module-installer` package.
-
-Add repository to your `composer.json` file:
-
-```json
-"repositories": [
-    {
-        "type": "composer",
-        "url": "https://github.com/getlaraplate/laracore.git"
-    },
-    {
-        "type": "composer",
-        "url": "https://github.com/getlaraplate/laracms.git"
-    },
-    {
-        "type": "composer",
-        "url": "https://github.com/getlaraplate/laraerp.git"
-    },
-    {
-        "type": "composer",
-        "url": "https://github.com/getlaraplate/larasao.git"
-    },
-    {
-        "type": "composer",
-        "url": "https://github.com/getlaraplate/larashop.git"
-    }
-]
-```
-
-```bash
-composer require joshbrw/laravel-module-installer getlaraplate/laracore getlaraplate/laracms getlaraplate/laraerp getlaraplate/larasao getlaraplate/larashop
-```
-
-Then, you can install the module by running the following command:
-
-```bash
-php artisan module:install Core
-php artisan module:install CMS
-php artisan module:install ERP
-php artisan module:install SAO
-php artisan module:install Shop
-```
+The module is installed with Core's `php artisan laraplate:install` (coming in this phase of the package work) and, in the development host, as a submodule under `Modules/`.
 
 ## Configuration
 
