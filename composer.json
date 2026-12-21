@@ -17,10 +17,14 @@
     }
   ],
   "license": "AGPL-3.0-or-later",
-  "type": "laravel-module",
+  "type": "library",
   "require": {
     "php": ">=8.5",
-    "laravel/framework": "^13.0"
+    "laravel/framework": "^13.0",
+    "getlaraplate/laracore": "^2.0",
+    "getlaraplate/laracms": "^1.0",
+    "getlaraplate/laraerp": "^3.0",
+    "getlaraplate/larasao": "^1.0"
   },
   "scripts": {
     "update:requirements": [
