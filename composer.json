@@ -24,7 +24,9 @@
     "getlaraplate/laracore": "^2.0",
     "getlaraplate/laracms": "^1.0",
     "getlaraplate/laraerp": "^3.0",
-    "getlaraplate/larasao": "^1.0"
+    "getlaraplate/larasao": "^1.0",
+    "coolsam/modules": "^5.4",
+    "filament/filament": "^5.6.3"
   },
   "scripts": {
     "update:requirements": [
