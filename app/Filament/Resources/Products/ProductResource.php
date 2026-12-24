@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\Shop\Filament\Resources\Products;
+namespace Laraplate\Shop\Filament\Resources\Products;
 
 use BackedEnum;
 use Coolsam\Modules\Resource;
@@ -11,20 +11,20 @@ use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
-use Modules\Core\Filament\Utils\HasTranslatedResourceLabels;
-use Modules\Shop\Filament\Resources\Products\Pages\CreateProduct;
-use Modules\Shop\Filament\Resources\Products\Pages\EditProduct;
-use Modules\Shop\Filament\Resources\Products\Pages\ListProducts;
-use Modules\Shop\Filament\Resources\Products\Schemas\ProductForm;
-use Modules\Shop\Filament\Resources\Products\Tables\ProductsTable;
-use Modules\Shop\Models\Product;
+use Laraplate\Core\Filament\Utils\HasTranslatedResourceLabels;
+use Laraplate\Shop\Filament\Resources\Products\Pages\CreateProduct;
+use Laraplate\Shop\Filament\Resources\Products\Pages\EditProduct;
+use Laraplate\Shop\Filament\Resources\Products\Pages\ListProducts;
+use Laraplate\Shop\Filament\Resources\Products\Schemas\ProductForm;
+use Laraplate\Shop\Filament\Resources\Products\Tables\ProductsTable;
+use Laraplate\Shop\Models\Product;
 use Override;
 use UnitEnum;
 
 /**
  * The backoffice surface of the product catalog. A product is created through a wizard and edited through
  * tabs, and both submit through the product write actions, so the panel and any other caller share one write
- * path. Access follows the products table permissions, through {@see \Modules\Shop\Policies\ProductPolicy}.
+ * path. Access follows the products table permissions, through {@see \Laraplate\Shop\Policies\ProductPolicy}.
  */
 final class ProductResource extends Resource
 {

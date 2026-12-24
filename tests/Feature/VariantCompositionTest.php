@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 use Illuminate\Database\QueryException;
 use Illuminate\Validation\ValidationException;
-use Modules\ERP\Models\Item;
-use Modules\Shop\Enums\ProductKind;
-use Modules\Shop\Models\Product;
-use Modules\Shop\Models\ProductVariant;
-use Modules\Shop\Models\VariantItem;
+use Laraplate\ERP\Models\Item;
+use Laraplate\Shop\Enums\ProductKind;
+use Laraplate\Shop\Models\Product;
+use Laraplate\Shop\Models\ProductVariant;
+use Laraplate\Shop\Models\VariantItem;
 
 beforeEach(function (): void {
     setupShopEntities();

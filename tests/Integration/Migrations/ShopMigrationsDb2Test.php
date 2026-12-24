@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-use Modules\Core\Tests\Stubs\Database\Db2PretendConnection;
+use Laraplate\Core\Tests\Stubs\Database\Db2PretendConnection;
 
 it('keeps id equal to content_id with a CHECK constraint on Db2', function (): void {
     $sql = Db2PretendConnection::capture(static function (): void {

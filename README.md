@@ -36,48 +36,17 @@ The catalog foundation ships: a `Product` that extends a CMS `Content` through t
 
 ## Installation
 
-If you want to add this module to your project, you can use the `joshbrw/laravel-module-installer` package.
-
-Add repository to your `composer.json` file:
-
-```json
-"repositories": [
-    {
-        "type": "composer",
-        "url": "https://github.com/getlaraplate/laracore.git"
-    },
-    {
-        "type": "composer",
-        "url": "https://github.com/getlaraplate/laracms.git"
-    },
-    {
-        "type": "composer",
-        "url": "https://github.com/getlaraplate/laraerp.git"
-    },
-    {
-        "type": "composer",
-        "url": "https://github.com/getlaraplate/larasao.git"
-    },
-    {
-        "type": "composer",
-        "url": "https://github.com/getlaraplate/larashop.git"
-    }
-]
-```
+The module is the Composer package `getlaraplate/larashop`. It requires `getlaraplate/laracore`, `getlaraplate/laracms`, `getlaraplate/laraerp` and `getlaraplate/larasao`, and through the ERP `getlaraplate/laracrm`, which Composer installs with it. In a Laravel 13 application that requires Core, install it through Core's installer:
 
 ```bash
-composer require joshbrw/laravel-module-installer getlaraplate/laracore getlaraplate/laracms getlaraplate/laraerp getlaraplate/larasao getlaraplate/larashop
+php artisan laraplate:install --modules=shop
 ```
 
-Then, you can install the module by running the following command:
+The command runs `composer require getlaraplate/larashop` after a yes (without interaction, naming the module is the consent), enables the module and the modules it requires in `modules_statuses.json` and, once it exists, in the `modules` table, and runs the migrations after a yes or under `--migrate`. When you require the package yourself, `php artisan laraplate:install` preselects it in its module prompt; without interaction, name it in `--modules`. The command enables Core, CMS, ERP, SAO and CRM with it.
 
-```bash
-php artisan module:install Core
-php artisan module:install CMS
-php artisan module:install ERP
-php artisan module:install SAO
-php artisan module:install Shop
-```
+Before the first `composer require`, read Core's installation guide, `docs/INSTALLING_LARAPLATE.md` in `getlaraplate/laracore`: the two Composer plugins to allow or deny, the global helper functions, and the configuration the command leaves to the application.
+
+In the `laraplate` development host the module is a submodule under `Modules/`; that repository is not an install path.
 
 ## Configuration
 
@@ -92,7 +61,7 @@ Configuration file: `Modules/Shop/config/config.php`.
 -   Service providers extend Core's `ModuleServiceProvider` (`ShopServiceProvider`, `RouteServiceProvider`, `EventServiceProvider`)
 -   Catalog foundation shipped: `Product` (content-extension seam consumer with transparent merge), `ProductVariant` (single default per product), `VariantItem` composition from ERP items, `ProductKind`, and the Shop-owned product content-entity seed
 -   Independent git repository registered as the `Modules/Shop` submodule
--   Enabled in `modules_statuses.json`; no HTTP surface yet (the generic scaffold controller was removed)
+-   Enabled with `php artisan module:enable Shop` or the backoffice, which set the `modules` table once it exists (`modules_statuses.json` before); no HTTP surface yet (the generic scaffold controller was removed)
 
 ## Roadmap
 

@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Modules\Shop\Actions\Products;
+namespace Laraplate\Shop\Actions\Products;
 
 use Illuminate\Support\Arr;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
-use Modules\Shop\Models\Product;
+use Laraplate\Shop\Models\Product;
 
 /**
  * Creates a whole product aggregate in one transaction: the {@see Product}, its backing CMS content and

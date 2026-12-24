@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Modules\Shop\Listeners;
+namespace Laraplate\Shop\Listeners;
 
 use Illuminate\Queue\Events\JobProcessing;
-use Modules\Shop\Filament\Resources\Products\Schemas\ProductForm;
+use Laraplate\Shop\Filament\Resources\Products\Schemas\ProductForm;
 
 /**
  * Drops the memoized composition item labels before every queued job: a worker keeps one request instance

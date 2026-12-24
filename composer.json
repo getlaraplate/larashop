@@ -17,10 +17,17 @@
     }
   ],
   "license": "AGPL-3.0-or-later",
-  "type": "laravel-module",
+  "type": "library",
   "require": {
     "php": ">=8.5",
-    "laravel/framework": "^13.0"
+    "laravel/framework": "^13.0",
+    "getlaraplate/laracore": "^2.0",
+    "getlaraplate/laracms": "^1.0",
+    "getlaraplate/laraerp": "^3.0",
+    "getlaraplate/larasao": "^1.0",
+    "coolsam/modules": "^5.4",
+    "filament/filament": "^5.6.3",
+    "spatie/laravel-permission": "^8.3"
   },
   "scripts": {
     "update:requirements": [
@@ -36,17 +43,17 @@
   },
   "autoload": {
     "psr-4": {
-      "Modules\\Shop\\": "app/",
-      "Modules\\Shop\\Database\\Factories\\": "database/factories/",
-      "Modules\\Shop\\Database\\Seeders\\": "database/seeders/"
+      "Laraplate\\Shop\\": "app/",
+      "Laraplate\\Shop\\Database\\Factories\\": "database/factories/",
+      "Laraplate\\Shop\\Database\\Seeders\\": "database/seeders/"
     }
   },
   "autoload-dev": {
     "psr-4": {
-      "Modules\\Shop\\Tests\\Unit\\": "tests/Unit",
-      "Modules\\Shop\\Tests\\Feature\\": "tests/Feature",
-      "Modules\\Shop\\Tests\\Integration\\": "tests/Integration",
-      "Modules\\Shop\\Tests\\Support\\": "tests/Support/"
+      "Laraplate\\Shop\\Tests\\Unit\\": "tests/Unit",
+      "Laraplate\\Shop\\Tests\\Feature\\": "tests/Feature",
+      "Laraplate\\Shop\\Tests\\Integration\\": "tests/Integration",
+      "Laraplate\\Shop\\Tests\\Support\\": "tests/Support/"
     },
     "classmap": [
       "tests/TestCase.php"

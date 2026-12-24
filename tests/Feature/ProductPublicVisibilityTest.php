@@ -7,20 +7,20 @@ use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Testing\TestResponse;
-use Modules\CMS\Database\Seeders\CMSDatabaseSeeder;
-use Modules\CMS\Models\Content;
-use Modules\Core\Casts\Filter;
-use Modules\Core\Casts\FiltersGroup;
-use Modules\Core\Database\Seeders\CoreDatabaseSeeder;
-use Modules\Core\Models\ACL;
-use Modules\Core\Models\Permission;
-use Modules\Core\Models\Role;
-use Modules\Core\Models\User;
-use Modules\Core\Support\CrudApiExposure;
-use Modules\Core\Support\PermissionName;
-use Modules\Core\Tests\Support\FakeVectorProfile;
-use Modules\Shop\Database\Seeders\ShopDatabaseSeeder;
-use Modules\Shop\Models\Product;
+use Laraplate\CMS\Database\Seeders\CMSDatabaseSeeder;
+use Laraplate\CMS\Models\Content;
+use Laraplate\Core\Casts\Filter;
+use Laraplate\Core\Casts\FiltersGroup;
+use Laraplate\Core\Database\Seeders\CoreDatabaseSeeder;
+use Laraplate\Core\Models\ACL;
+use Laraplate\Core\Models\Permission;
+use Laraplate\Core\Models\Role;
+use Laraplate\Core\Models\User;
+use Laraplate\Core\Support\CrudApiExposure;
+use Laraplate\Core\Support\PermissionName;
+use Laraplate\Core\Tests\Support\FakeVectorProfile;
+use Laraplate\Shop\Database\Seeders\ShopDatabaseSeeder;
+use Laraplate\Shop\Models\Product;
 
 /*
  * A product is online for the public when its content is in its publication window and it is published in the shop

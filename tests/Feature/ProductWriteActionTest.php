@@ -3,18 +3,18 @@
 declare(strict_types=1);
 
 use Illuminate\Validation\ValidationException;
-use Modules\CMS\Models\Content;
-use Modules\Core\Helpers\LocaleContext;
-use Modules\ERP\Models\Company;
-use Modules\ERP\Models\Item;
-use Modules\Shop\Actions\Products\CreateProductAction;
-use Modules\Shop\Actions\Products\UpdateProductAction;
-use Modules\Shop\Casts\EntityType;
-use Modules\Shop\Enums\ProductKind;
-use Modules\Shop\Models\Entity;
-use Modules\Shop\Models\Product;
-use Modules\Shop\Models\ProductVariant;
-use Modules\Shop\Models\VariantItem;
+use Laraplate\CMS\Models\Content;
+use Laraplate\Core\Helpers\LocaleContext;
+use Laraplate\ERP\Models\Company;
+use Laraplate\ERP\Models\Item;
+use Laraplate\Shop\Actions\Products\CreateProductAction;
+use Laraplate\Shop\Actions\Products\UpdateProductAction;
+use Laraplate\Shop\Casts\EntityType;
+use Laraplate\Shop\Enums\ProductKind;
+use Laraplate\Shop\Models\Entity;
+use Laraplate\Shop\Models\Product;
+use Laraplate\Shop\Models\ProductVariant;
+use Laraplate\Shop\Models\VariantItem;
 
 beforeEach(function (): void {
     setupShopEntities();

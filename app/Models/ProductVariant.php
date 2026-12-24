@@ -2,18 +2,18 @@
 
 declare(strict_types=1);
 
-namespace Modules\Shop\Models;
+namespace Laraplate\Shop\Models;
 
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
-use Modules\Core\Contracts\IsPartOfParent;
-use Modules\Core\Overrides\Model;
-use Modules\ERP\Models\Item;
-use Modules\Shop\Database\Factories\ProductVariantFactory;
-use Modules\Shop\Enums\ShopTables;
+use Laraplate\Core\Contracts\IsPartOfParent;
+use Laraplate\Core\Overrides\Model;
+use Laraplate\ERP\Models\Item;
+use Laraplate\Shop\Database\Factories\ProductVariantFactory;
+use Laraplate\Shop\Enums\ShopTables;
 use Override;
 
 /**

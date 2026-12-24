@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\Shop\Filament\Resources\Products\Schemas;
+namespace Laraplate\Shop\Filament\Resources\Products\Schemas;
 
 use Filament\Schemas\Components\Wizard\Step;
 

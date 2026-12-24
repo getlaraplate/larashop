@@ -7,14 +7,14 @@ use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Once;
-use Modules\Core\Models\Permission;
-use Modules\Core\Models\Role;
-use Modules\Core\Support\PermissionName;
-use Modules\ERP\Models\Item;
-use Modules\Shop\Enums\ProductKind;
-use Modules\Shop\Models\Product;
-use Modules\Shop\Models\ProductVariant;
-use Modules\Shop\Models\VariantItem;
+use Laraplate\Core\Models\Permission;
+use Laraplate\Core\Models\Role;
+use Laraplate\Core\Support\PermissionName;
+use Laraplate\ERP\Models\Item;
+use Laraplate\Shop\Enums\ProductKind;
+use Laraplate\Shop\Models\Product;
+use Laraplate\Shop\Models\ProductVariant;
+use Laraplate\Shop\Models\VariantItem;
 
 /*
  * The items of a variant are parts of a part: a variant item only exists inside its variant, which only exists inside
@@ -42,7 +42,7 @@ function variantitems_user(array $model_classes): User
         $role->givePermissionTo(Permission::query()->where(['name' => PermissionName::forClass($model_class, 'select'), 'guard_name' => 'web'])->firstOrFail());
     }
 
-    $user = User::query()->findOrFail(Modules\Core\Models\User::factory()->create()->getKey());
+    $user = User::query()->findOrFail(Laraplate\Core\Models\User::factory()->create()->getKey());
     $user->assignRole($role);
 
     return $user->fresh();

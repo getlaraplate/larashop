@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Modules\Shop\Providers;
+namespace Laraplate\Shop\Providers;
 
 use Illuminate\Foundation\Support\Providers\EventServiceProvider as ServiceProvider;
 use Illuminate\Queue\Events\JobProcessing;
-use Modules\Shop\Listeners\FlushItemLabelsBeforeJob;
+use Laraplate\Shop\Listeners\FlushItemLabelsBeforeJob;
 use Override;
 
 final class EventServiceProvider extends ServiceProvider

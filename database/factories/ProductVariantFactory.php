@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Modules\Shop\Database\Factories;
+namespace Laraplate\Shop\Database\Factories;
 
-use Modules\Core\Overrides\Factory;
-use Modules\Shop\Models\Product;
-use Modules\Shop\Models\ProductVariant;
+use Laraplate\Core\Overrides\Factory;
+use Laraplate\Shop\Models\Product;
+use Laraplate\Shop\Models\ProductVariant;
 use Override;
 
 final class ProductVariantFactory extends Factory

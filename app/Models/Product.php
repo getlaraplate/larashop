@@ -2,25 +2,25 @@
 
 declare(strict_types=1);
 
-namespace Modules\Shop\Models;
+namespace Laraplate\Shop\Models;
 
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Validation\Rule;
+use Laraplate\CMS\Contracts\ExtendsContent;
+use Laraplate\CMS\Enums\CMSTables;
+use Laraplate\CMS\Models\Concerns\ExtendsContentTrait;
+use Laraplate\CMS\Models\Content;
+use Laraplate\Core\Contracts\IMountsRelatedAttributes;
+use Laraplate\Core\Overrides\Model;
+use Laraplate\Core\Search\Schema\FieldType;
+use Laraplate\ERP\Concerns\BelongsToCompany;
+use Laraplate\Shop\Casts\EntityType;
+use Laraplate\Shop\Database\Factories\ProductFactory;
+use Laraplate\Shop\Enums\ProductKind;
+use Laraplate\Shop\Enums\ShopTables;
+use Laraplate\Shop\Models\Pivot\Presettable;
 use LogicException;
-use Modules\CMS\Contracts\ExtendsContent;
-use Modules\CMS\Enums\CMSTables;
-use Modules\CMS\Models\Concerns\ExtendsContentTrait;
-use Modules\CMS\Models\Content;
-use Modules\Core\Contracts\IMountsRelatedAttributes;
-use Modules\Core\Overrides\Model;
-use Modules\Core\Search\Schema\FieldType;
-use Modules\ERP\Concerns\BelongsToCompany;
-use Modules\Shop\Casts\EntityType;
-use Modules\Shop\Database\Factories\ProductFactory;
-use Modules\Shop\Enums\ProductKind;
-use Modules\Shop\Enums\ShopTables;
-use Modules\Shop\Models\Pivot\Presettable;
 use Override;
 
 /**
@@ -54,7 +54,7 @@ final class Product extends Model implements ExtendsContent, IMountsRelatedAttri
 
     /**
      * The stable morph alias CMS stores on `contents.extended_type`, registered for `Content` in the Core
-     * {@see \Modules\Core\Search\Extensions\ExtensionRegistry}.
+     * {@see \Laraplate\Core\Search\Extensions\ExtensionRegistry}.
      */
     public const string CONTENT_ALIAS = 'shop.product';
 

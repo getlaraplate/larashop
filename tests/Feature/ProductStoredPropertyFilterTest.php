@@ -3,9 +3,9 @@
 declare(strict_types=1);
 
 use App\Models\User;
-use Modules\Core\Models\Role;
-use Modules\Shop\Models\Product;
-use Modules\Shop\Models\ProductVariant;
+use Laraplate\Core\Models\Role;
+use Laraplate\Shop\Models\Product;
+use Laraplate\Shop\Models\ProductVariant;
 
 uses()->group('db2');
 

@@ -3,14 +3,14 @@
 declare(strict_types=1);
 
 use Illuminate\Validation\ValidationException;
-use Modules\CMS\Models\Content;
-use Modules\Core\Casts\FieldType;
-use Modules\Core\Models\Field;
-use Modules\Core\Models\Pivot\Fieldable;
-use Modules\Shop\Casts\EntityType;
-use Modules\Shop\Models\Entity;
-use Modules\Shop\Models\Pivot\Presettable;
-use Modules\Shop\Models\Product;
+use Laraplate\CMS\Models\Content;
+use Laraplate\Core\Casts\FieldType;
+use Laraplate\Core\Models\Field;
+use Laraplate\Core\Models\Pivot\Fieldable;
+use Laraplate\Shop\Casts\EntityType;
+use Laraplate\Shop\Models\Entity;
+use Laraplate\Shop\Models\Pivot\Presettable;
+use Laraplate\Shop\Models\Product;
 
 beforeEach(function (): void {
     setupShopEntities();

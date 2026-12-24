@@ -3,9 +3,9 @@
 declare(strict_types=1);
 
 use Illuminate\Support\Facades\Event;
-use Modules\CMS\Models\Content;
-use Modules\Core\Events\ModelRequiresIndexing;
-use Modules\Shop\Models\Product;
+use Laraplate\CMS\Models\Content;
+use Laraplate\Core\Events\ModelRequiresIndexing;
+use Laraplate\Shop\Models\Product;
 
 beforeEach(function (): void {
     setupShopEntities();

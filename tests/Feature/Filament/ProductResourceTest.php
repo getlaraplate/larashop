@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-use function Modules\ERP\Helpers\with_company;
+use function Laraplate\ERP\Helpers\with_company;
 
 use Filament\Actions\CreateAction;
 use Filament\Actions\EditAction;
@@ -12,23 +12,23 @@ use Filament\Forms\Components\Repeater;
 use Filament\Forms\Components\Select;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Gate;
+use Laraplate\CMS\Models\Content;
+use Laraplate\CMS\Models\Translations\ContentTranslation;
+use Laraplate\Core\Models\Role;
+use Laraplate\Core\Models\User;
+use Laraplate\ERP\Models\Company;
+use Laraplate\ERP\Models\Item;
+use Laraplate\Shop\Enums\ProductKind;
+use Laraplate\Shop\Filament\Resources\Products\Pages\CreateProduct;
+use Laraplate\Shop\Filament\Resources\Products\Pages\EditProduct;
+use Laraplate\Shop\Filament\Resources\Products\Pages\ListProducts;
+use Laraplate\Shop\Filament\Resources\Products\ProductResource;
+use Laraplate\Shop\Filament\ShopPlugin;
+use Laraplate\Shop\Models\Product;
+use Laraplate\Shop\Models\ProductVariant;
+use Laraplate\Shop\Models\VariantItem;
 use Livewire\Features\SupportTesting\Testable;
 use Livewire\Livewire;
-use Modules\CMS\Models\Content;
-use Modules\CMS\Models\Translations\ContentTranslation;
-use Modules\Core\Models\Role;
-use Modules\Core\Models\User;
-use Modules\ERP\Models\Company;
-use Modules\ERP\Models\Item;
-use Modules\Shop\Enums\ProductKind;
-use Modules\Shop\Filament\Resources\Products\Pages\CreateProduct;
-use Modules\Shop\Filament\Resources\Products\Pages\EditProduct;
-use Modules\Shop\Filament\Resources\Products\Pages\ListProducts;
-use Modules\Shop\Filament\Resources\Products\ProductResource;
-use Modules\Shop\Filament\ShopPlugin;
-use Modules\Shop\Models\Product;
-use Modules\Shop\Models\ProductVariant;
-use Modules\Shop\Models\VariantItem;
 
 beforeEach(function (): void {
     setupShopEntities();
