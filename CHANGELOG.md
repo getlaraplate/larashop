@@ -2,6 +2,30 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.3.0] - 2026-12-26
+
+### 🐛 Bug Fixes
+
+- *(shop)* Cast the product id to an integer
+
+### 💼 Other
+
+- *(shop)* Declare dependencies and the library type
+- *(shop)* Declare the packages Shop uses directly
+- *(shop)* Declare spatie/laravel-permission, which the seeders import (bootstrap Task 2, follow-up)
+- Require the new majors of the Laraplate modules
+
+### 🚜 Refactor
+
+- [**breaking**] Move the module namespace to Laraplate\Shop
+
+### 📚 Documentation
+
+- *(shop)* Drop the module installer instructions
+- *(shop)* Document installing into an application
+- *(shop)* Name the modules the install enables with the Shop (bootstrap Task 18, follow-up G)
+- Say the install enables the module in the modules table too (bootstrap global review, DOCS-I7)
+
 ## [0.2.2] - 2026-12-14
 
 ### ⚙️ Miscellaneous Tasks
