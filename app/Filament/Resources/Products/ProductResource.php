@@ -5,12 +5,12 @@ declare(strict_types=1);
 namespace Laraplate\Shop\Filament\Resources\Products;
 
 use BackedEnum;
-use Coolsam\Modules\Resource;
 use Filament\Panel;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
+use Laraplate\Core\Filament\Resource;
 use Laraplate\Core\Filament\Utils\HasTranslatedResourceLabels;
 use Laraplate\Shop\Filament\Resources\Products\Pages\CreateProduct;
 use Laraplate\Shop\Filament\Resources\Products\Pages\EditProduct;
@@ -45,16 +45,6 @@ final class ProductResource extends Resource
     public static function getSlug(?Panel $panel = null): string
     {
         return 'shop/products';
-    }
-
-    /**
-     * The module being enabled is not enough: the resource is reached by who may read products, which is also
-     * what gates its create and edit pages.
-     */
-    #[Override]
-    public static function canAccess(): bool
-    {
-        return parent::canAccess() && self::canViewAny();
     }
 
     public static function form(Schema $schema): Schema

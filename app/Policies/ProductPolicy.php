@@ -17,8 +17,8 @@ use Laraplate\Shop\Models\Product;
  * maps each ability to the operation that guards it, the way {@see \Laraplate\ERP\Policies\ERPModelPolicy} does.
  *
  * The permission is asked the way the model layer asks it when it reads or writes a product
- * ({@see AuthorizationService::userHolds()}): a super admin passes, anybody else needs a grant on the guard of the
- * request, and a permission that does not exist is not held.
+ * ({@see AuthorizationService::userHolds()}): a super admin passes, anybody else needs a grant, on `web` in the
+ * backoffice and on the guard of the request elsewhere, and a permission that does not exist is not held.
  *
  * The policy gates the pages, and only by the products table. The variants and their composition rows are parts of
  * the product ({@see \Laraplate\Core\Contracts\IsPartOfParent}), and the model layer checks the permissions of their
