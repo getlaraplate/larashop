@@ -2,7 +2,6 @@
 
 declare(strict_types=1);
 
-use Filament\Facades\Filament;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Once;
 use Illuminate\Support\Str;
@@ -132,8 +131,8 @@ function shop_stored_product(Company $company, Item $item, string $title = 'Moon
 
 /**
  * A user holding exactly the given product permissions (the CRUD operations of the products table: `select`,
- * `insert`, `update`, ...), and no role. The permissions are on the guard of the admin panel: the guard of the
- * request is the one both the policy and the model layer look a permission up on.
+ * `insert`, `update`, ...), and no role. The permissions are on the guard `web`, the one that holds the
+ * permissions of the records.
  *
  * @param  list<string>  $operations
  */
@@ -142,7 +141,7 @@ function shop_product_user(array $operations): User
     $user = User::factory()->create();
 
     foreach ($operations as $operation) {
-        $user->givePermissionTo(Permission::findOrCreate(PermissionName::forClass(Product::class, $operation), Filament::getPanel('admin')->getAuthGuard()));
+        $user->givePermissionTo(Permission::findOrCreate(PermissionName::forClass(Product::class, $operation), 'web'));
     }
 
     return $user;
@@ -150,7 +149,7 @@ function shop_product_user(array $operations): User
 
 /**
  * Registers the `select` and `update` permissions of the tables that hold the parts of a product (its variants and
- * their composition rows), on the guard of the admin panel. Once they exist the model layer enforces them on every
+ * their composition rows), on `web`. Once they exist the model layer enforces them on every
  * read and write of those parts, on top of the permissions of the products table.
  *
  * @return array{select: list<Permission>, update: list<Permission>}
@@ -161,7 +160,7 @@ function shop_register_part_permissions(): array
 
     foreach ([ProductVariant::class, VariantItem::class] as $model_class) {
         foreach (array_keys($permissions) as $operation) {
-            $permissions[$operation][] = Permission::findOrCreate(PermissionName::forClass($model_class, $operation), Filament::getPanel('admin')->getAuthGuard());
+            $permissions[$operation][] = Permission::findOrCreate(PermissionName::forClass($model_class, $operation), 'web');
         }
     }
 
