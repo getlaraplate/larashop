@@ -480,10 +480,12 @@ carry no write logic.
 CRUD permissions of the products table, `{connection}.shop_products.{operation}`
 (`default.shop_products.select`, `insert`, `update`, `delete`, `restore`,
 `forceDelete`). `permission:refresh` generates them from the models, so the module
-declares none. Opening the resource takes `select` (`canAccess()` requires
-`canViewAny()`); the create page also takes `insert` and the edit page `update`. A
-super admin passes; anybody else needs a grant on the request's guard, and a
-permission that does not exist is not held.
+declares none. Opening the resource takes `select` (`Laraplate\Core\Filament\Resource`
+asks it); the create page also takes `insert` and the edit page `update`. A
+super admin passes; anybody else needs a grant on `web` in the backoffice and on the
+request's guard elsewhere (Core `docs/rag/MODULE.md`, *Permissions of the backoffice*),
+and a permission that does not exist is not held. This needs the Core that has that
+class: update the two together.
 
 The policy gates the pages by the products table only. `ProductVariant` and
 `VariantItem` are parts of the product (`IsPartOfParent`), and the model layer checks
